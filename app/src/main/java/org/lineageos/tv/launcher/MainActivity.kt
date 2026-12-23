@@ -5,7 +5,9 @@
 
 package org.lineageos.tv.launcher
 
+import android.app.Activity
 import android.app.role.RoleManager
+import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
 import android.os.Bundle
@@ -41,6 +43,7 @@ import org.lineageos.tv.launcher.ext.favoriteApps
 import org.lineageos.tv.launcher.ext.getIcon
 import org.lineageos.tv.launcher.ext.homeRoleRequestDialogDismissed
 import org.lineageos.tv.launcher.ext.roleCanBeRequested
+import org.lineageos.tv.launcher.fop.BackgroundUtils
 import org.lineageos.tv.launcher.model.AppInfo
 import org.lineageos.tv.launcher.model.InternalChannel
 import org.lineageos.tv.launcher.model.MainRowItem
@@ -69,6 +72,7 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
     private val notificationCountTextView by lazy { findViewById<TextView>(R.id.notificationCountTextView)!! }
     private val topBarContainer by lazy { findViewById<LinearLayout>(R.id.top_bar)!! }
     private val voiceAssistantButton by lazy { findViewById<ImageButton>(R.id.voice_assistant)!! }
+    private val tvWallpaper by lazy { findViewById<ImageView>(R.id.tvWallPaper)!! }
 
     // System services
     private val roleManager by lazy { getSystemService(RoleManager::class.java)!! }
@@ -178,9 +182,15 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
         askForHomeRoleIfNeeded()
     }
 
+    // just so we don't have to repeat the same code a billion times
+    fun updateWallpaper(ctx: Context, act: Activity, view: ImageView){
+        BackgroundUtils.loadBackground(ctx, view, act)
+    }
+
     @Suppress("RestrictedApi")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        this.updateWallpaper(this.applicationContext, this, tvWallpaper)
 
         settingButton.setOnClickListener {
             startActivity(Intent(android.provider.Settings.ACTION_SETTINGS))
