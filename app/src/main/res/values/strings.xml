@@ -4,7 +4,7 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <string name="app_name" translatable="false">Catapult</string>
+    <string name="app_name" translatable="false">Foxapult</string>
     <string name="settings">Settings</string>
     <!-- Favorite apps category -->
     <string name="favorites">Favorites</string>
