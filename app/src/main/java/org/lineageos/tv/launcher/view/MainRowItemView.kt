@@ -12,6 +12,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.leanback.widget.HorizontalGridView
 import org.lineageos.tv.launcher.R
+import org.lineageos.tv.launcher.fop.textColorHandler
 import org.lineageos.tv.launcher.model.MainRowItem
 
 class MainRowItemView @JvmOverloads constructor(
@@ -23,6 +24,8 @@ class MainRowItemView @JvmOverloads constructor(
 
     fun setData(mainRowItem: MainRowItem) {
         titleView.text = mainRowItem.label
+        // hijack section labels here...
+        textColorHandler.updateTextColors(this.titleView, this.context)
         horizontalGridView.adapter = mainRowItem.adapter
     }
 

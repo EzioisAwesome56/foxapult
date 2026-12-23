@@ -15,6 +15,7 @@ import android.transition.Slide
 import android.transition.TransitionManager
 import android.view.Gravity
 import android.view.View
+import android.widget.Adapter
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -44,6 +45,7 @@ import org.lineageos.tv.launcher.ext.getIcon
 import org.lineageos.tv.launcher.ext.homeRoleRequestDialogDismissed
 import org.lineageos.tv.launcher.ext.roleCanBeRequested
 import org.lineageos.tv.launcher.fop.BackgroundUtils
+import org.lineageos.tv.launcher.fop.textColorHandler
 import org.lineageos.tv.launcher.model.AppInfo
 import org.lineageos.tv.launcher.model.InternalChannel
 import org.lineageos.tv.launcher.model.MainRowItem
@@ -190,7 +192,8 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
     @Suppress("RestrictedApi")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        this.updateWallpaper(this.applicationContext, this, tvWallpaper)
+        // run a bunch of our shit to do what we want with the launcher's UI
+        this.updateWallpaper(this.applicationContext, this, this.tvWallpaper)
 
         settingButton.setOnClickListener {
             startActivity(Intent(android.provider.Settings.ACTION_SETTINGS))
@@ -254,6 +257,7 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
         if (NotificationUtils.notificationPermissionGranted(this)) {
             notificationViewModel.bindService(this)
         }
+        textColorHandler.iterateViewGroup(this, this.topBarContainer)
     }
 
     override fun onDestroy() {

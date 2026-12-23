@@ -16,6 +16,7 @@ import android.widget.PopupMenu
 import android.widget.TextView
 import androidx.core.view.isInvisible
 import org.lineageos.tv.launcher.R
+import org.lineageos.tv.launcher.fop.textColorHandler
 import org.lineageos.tv.launcher.model.Launchable
 import org.lineageos.tv.launcher.model.LeanbackAppInfo
 import org.lineageos.tv.launcher.utils.AppManager
@@ -58,6 +59,8 @@ abstract class AppCardCommon @JvmOverloads constructor(
         iconContainer.visibility = VISIBLE
 
         nameView.text = appInfo.label
+        // we can hijack the colors of the icon labels here
+        textColorHandler.updateTextColors(this.nameView, this.context)
         iconView.setImageDrawable(appInfo.icon)
 
         if (appInfo is LeanbackAppInfo) {
