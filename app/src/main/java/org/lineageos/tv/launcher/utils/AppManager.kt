@@ -14,7 +14,8 @@ import androidx.preference.PreferenceManager
 import org.lineageos.tv.launcher.ext.favoriteApps
 import org.lineageos.tv.launcher.model.LeanbackAppInfo
 
-import com.android.settingslib.Utils as SettingsLibUtils
+
+//import com.android.settingslib.Utils as SettingsLibUtils
 
 object AppManager {
     fun updateFavoriteApps(context: Context, installedApps: List<LeanbackAppInfo>) {
@@ -61,13 +62,15 @@ object AppManager {
     }
 
     fun uninstallable(app: ApplicationInfo, context: Context): Boolean {
-        return (app.flags and FLAG_SYSTEM) == 0 &&
+        // FIXME: remove or fix this later
+        return false
+        /*return (app.flags and FLAG_SYSTEM) == 0 &&
                 !app.isSignedWithPlatformKey &&
                 !SettingsLibUtils.isEssentialPackage(
                     context.resources,
                     context.packageManager,
                     app.packageName
-                )
+                )*/
     }
 
     fun isSystemApp(context: Context): Boolean {
