@@ -12,6 +12,7 @@ android_app {
 
     srcs: ["src/main/java/**/*.kt", "src/main/java/**/*.java"],
     resource_dirs: ["src/main/res"],
+    asset_dirs: ["app/src/main/assets"],
     manifest: "src/main/AndroidManifest.xml",
 
     platform_apis: true,
