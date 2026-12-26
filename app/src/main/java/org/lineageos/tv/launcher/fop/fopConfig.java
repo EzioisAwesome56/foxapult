@@ -63,7 +63,7 @@ public class fopConfig {
         this.coloruse = 0;
         this.bgprov = 0;
         this.bgname = "egg";
-        this.bguse = 1;
+        this.bguse = 0;
     }
 
     // saves config to disk
