@@ -5,4 +5,5 @@
 -->
 <resources>
     <color name="toggleButtonBackground">#0B2A2C</color>
+    <color name="foxThumb">#5C0D4E</color>
 </resources>

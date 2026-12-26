@@ -78,27 +78,54 @@
                 android:background="@color/material_dynamic_neutral50"
                 android:clipToOutline="true"
                 android:gravity="center">
-            <TableLayout
+            <ScrollView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent">
+                <TableLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
 
-                <TableRow android:layout_width="match_parent" android:layout_height="match_parent">
-                    <TextView
-                            android:text="@string/fox_optionsheader"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" android:id="@+id/textView2" android:textSize="34sp"
-                            android:textColor="@android:color/black"/>
-                </TableRow>
-                <TableRow android:layout_width="match_parent" android:layout_height="match_parent">
-                    <Switch
-                            android:text="@string/fox_enablebg"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" android:id="@+id/switch4" android:textSize="20sp"
-                            android:textColor="@android:color/black" android:thumbTint="#5C0D4E"/>
-                </TableRow>
-                <TableRow android:layout_width="match_parent" android:layout_height="match_parent"/>
-                <TableRow android:layout_width="match_parent" android:layout_height="match_parent"/>
-            </TableLayout>
+                    <TableRow android:layout_width="match_parent" android:layout_height="match_parent">
+                        <TextView
+                                android:text="@string/fox_optionsheader"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" android:id="@+id/textView2" android:textSize="34sp"
+                                android:textColor="@android:color/black"/>
+                    </TableRow>
+                    <TableRow android:layout_width="match_parent" android:layout_height="match_parent">
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                                android:text="@string/fox_enablebg"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" android:id="@+id/enableWall"
+                                android:textSize="@dimen/foxOptionTextSize"
+                                android:textColor="@android:color/black" android:thumbTint="@color/foxThumb"/>
+                    </TableRow>
+                    <TableRow android:layout_width="match_parent" android:layout_height="match_parent">
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                                android:text="@string/fox_usedefaultwall"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" android:id="@+id/defaultWall"
+                                android:thumbTint="@color/foxThumb" android:textSize="@dimen/foxOptionTextSize"
+                                android:textColor="@android:color/black"/>
+                    </TableRow>
+                    <TableRow android:layout_width="match_parent" android:layout_height="match_parent">
+                        <com.google.android.material.button.MaterialButton
+                                android:text="@string/fox_importwallpaper"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" android:id="@+id/importWall"
+                                android:textSize="@dimen/foxOptionTextSize"/>
+                    </TableRow>
+                    <TableRow
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent">
+                        <com.google.android.material.button.MaterialButton
+                                android:text="@string/fox_saveoptions"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" android:id="@+id/saveSettings"
+                                android:textSize="@dimen/foxOptionTextSize"/>
+                    </TableRow>
+                </TableLayout>
+            </ScrollView>
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </LinearLayout>

@@ -1,11 +1,31 @@
 package org.lineageos.tv.launcher.fop;
 
+import android.content.ContentUris;
+import android.content.Intent;
+import android.database.Cursor;
+import android.net.Uri;
 import android.os.Bundle;
 
+import android.provider.MediaStore;
+import android.view.View;
+import android.widget.Toast;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.materialswitch.MaterialSwitch;
+import org.lineageos.tv.launcher.MainActivity;
 import org.lineageos.tv.launcher.ModalActivity;
 import org.lineageos.tv.launcher.R;
 
+import java.io.IOException;
+import java.io.InputStream;
+
 public class FopOptionsActivity extends ModalActivity {
+
+    // variables to hold the controls we need access to.
+    private MaterialSwitch enableWall;
+    private MaterialButton importWall;
+    private MaterialButton saveSettings;
+    private MaterialSwitch defaultWall;
+
 
     public FopOptionsActivity(){
         super(R.layout.fopoptions);
@@ -15,5 +35,94 @@ public class FopOptionsActivity extends ModalActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.fopoptions);
+        // find our shit
+        this.enableWall = findViewById(R.id.enableWall);
+        this.importWall = findViewById(R.id.importWall);
+        this.saveSettings = findViewById(R.id.saveSettings);
+        this.defaultWall = findViewById(R.id.defaultWall);
+
+        // register on click handlers
+        this.importWall.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent munch = new Intent();
+                String[] types = new String[]{"image/jpeg", "image/png", "image/webp"};
+                munch.setType("image/*");
+                munch.putExtra(Intent.EXTRA_MIME_TYPES, types);
+                munch.setAction(Intent.ACTION_GET_CONTENT);
+                startActivityForResult(Intent.createChooser(munch, "Select Picture"), SELECT_IMAGE);
+            }
+        });
+        this.saveSettings.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // update all values in the configuration file
+                int enableBg;
+                if (enableWall.isChecked()){
+                    enableBg = 1;
+                } else {
+                    enableBg = 0;
+                }
+                fopUtils.fconfig.setBguse(enableBg);
+                int wall;
+                if (defaultWall.isChecked()){
+                    wall = 0;
+                } else {
+                    wall = 1;
+                }
+                fopUtils.fconfig.setBgprov(wall);
+                // TODO: implement and save the rest of the options
+                fopUtils.fconfig.save(getBaseContext());
+                // TODO: update more then just the wallpaper when save is clicked.
+                Intent update = new Intent(getApplicationContext(), MainActivity.class);
+                update.putExtra("bruh", 0);
+                startActivity(update);
+            }
+        });
+    }
+
+    private static final int SELECT_IMAGE = 1;
+
+    @Override
+    public void onActivityResult(int reqcode, int rescode, Intent data){
+        super.onActivityResult(reqcode, rescode, data);
+        // check if the code is ok
+        if (rescode == RESULT_OK){
+            // check the code
+            if (reqcode == SELECT_IMAGE){
+                Uri dank = data.getData();
+                // prepare to copy the file
+                try {
+                    String mimetype = this.getContentResolver().getType(dank);
+                    InputStream in = this.getContentResolver().openInputStream(dank);
+                    BackgroundUtils.copyBackgroundToStore(this, in, mimetype);
+                    // clean up
+                    in.close();
+                } catch (IOException e){
+                    Toast.makeText(this, "Error trying to open InputStream: " +e.getMessage(), Toast.LENGTH_LONG).show();
+                }
+            }
+        }
+    }
+
+
+
+    /**
+     * Android TV doesn't seem to have the greatest support for picking files
+     * So as a fallback, we will program our own custom file picker that is just for media
+     * @return
+     */
+    private String TVPickPhoto(){
+        String[] proj = new String[]{MediaStore.Images.Media._ID, MediaStore.Images.Media.DISPLAY_NAME, MediaStore.Images.Media.SIZE, MediaStore.Images.Media.DATE_MODIFIED};
+        String sel = MediaStore.Images.Media.SIZE + " > ?";
+        String[] args = new String[]{"1"};
+        String sort = MediaStore.Images.Media.DATE_MODIFIED + " DESC";
+        Cursor munch = getContentResolver().query(MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL), proj, sel, args, sort);
+        int idcol = munch.getColumnIndexOrThrow(MediaStore.Images.Media._ID);
+        while (munch.moveToNext()){
+            Uri h = ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, munch.getLong(idcol));
+            System.out.println("gamer grime");
+        }
+        return "Gamer Grime";
     }
 }

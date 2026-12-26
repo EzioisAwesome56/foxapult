@@ -189,6 +189,14 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
         BackgroundUtils.loadBackground(ctx, view, act)
     }
 
+    /**
+     * realized what the fuck is the point of calling this function when
+     * we need to provide it context anyway, so now we can just do this instead. yay!
+     */
+    fun updateWallpaperOutsideCaller(){
+        BackgroundUtils.loadBackground(this.applicationContext, this.tvWallpaper, this)
+    }
+
     @Suppress("RestrictedApi")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -251,6 +259,25 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
                     }
                 }
             }
+        }
+    }
+
+    // this function might suck ass cuz i have to write a little bit of kotlin. oh well
+    // if it works it does not matter in the slightest
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        this.doShit(intent)
+    }
+    private fun doShit(i: Intent?){
+        if (i == null) return
+        val fdghsjk = i.getIntExtra("bruh", -1)
+        if (fdghsjk == -1) return
+        if (fdghsjk == 0){
+            // update background
+            this.updateWallpaperOutsideCaller();
+        } else {
+            fopUtils.displayErrorToastCtx("Unknown intent passed to main activity!", this.applicationContext)
         }
     }
 

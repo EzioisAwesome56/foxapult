@@ -28,6 +28,24 @@ public class fopUtils {
         return b;
     }
 
+    /**
+     * I keep using toasts everywhere, so i figured it was probably time to write
+     * something like this to make it easier to create a new one
+     * @param text the text you wish to display
+     * @param ctx Context
+     */
+    public static void displayErrorToastCtx(String text, Context ctx){
+        Toast.makeText(ctx, text, Toast.LENGTH_LONG).show();
+    }
+
+    /**
+     * same as above, just uses Activity instead of context
+     * @param text message to display in the toast
+     * @param atc activity
+     */
+    public static void displayErrorToastAct(String text, Activity atc){
+        Toast.makeText(atc, text, Toast.LENGTH_LONG).show();
+    }
     // init function called at application start to get settings
     public static void foxInit(Context ctx, Activity act){
         // see if the backgrounds folder exists yet, and if not, create it
