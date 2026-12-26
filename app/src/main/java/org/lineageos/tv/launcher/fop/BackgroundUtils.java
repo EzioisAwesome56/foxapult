@@ -11,6 +11,8 @@ import java.io.InputStream;
 
 public class BackgroundUtils {
 
+    protected static final String foldname = "backs";
+
     public static void loadBackground(Context ctx, ImageView wallpaper, Activity act) throws IOException {
         // is the custom background even enabled?
         if (fopUtils.fconfig.getBguse() == 1) {

@@ -4,10 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.widget.Toast;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
+import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,6 +30,20 @@ public class fopUtils {
 
     // init function called at application start to get settings
     public static void foxInit(Context ctx, Activity act){
+        // see if the backgrounds folder exists yet, and if not, create it
+        File fold = new File(ctx.getFilesDir(), BackgroundUtils.foldname);
+        if (!fold.exists() || !fold.isDirectory()){
+            // make it
+            boolean worked = fold.mkdir();
+            // gives us a convient place to put a welcome toast
+            String burnt;
+            if (worked){
+                burnt = "Welcome to Foxapult!";
+            } else {
+                burnt = "Error creating background directory; you may want to reboot!";
+            }
+            Toast.makeText(act, burnt, Toast.LENGTH_LONG).show();
+        }
         try {
             fconfig = fopConfig.loadConfiguration(ctx);
         } catch (IOException e){
