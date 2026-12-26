@@ -12,14 +12,26 @@ import java.io.InputStream;
 public class BackgroundUtils {
 
     public static void loadBackground(Context ctx, ImageView wallpaper, Activity act) throws IOException {
-        // TODO: support custom images
-        // get as stream
-        InputStream str = ctx.getAssets().open("fop.jpg");
-        // create bitmap
-        Bitmap img = BitmapFactory.decodeStream(str);
-        act.runOnUiThread(() -> {
-            wallpaper.setImageBitmap(img);
-            wallpaper.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        });
+        // is the custom background even enabled?
+        if (fopUtils.fconfig.getBguse() == 1) {
+            if (fopUtils.fconfig.getBgprov() == 0) {
+                // default background is enabled
+                // get as stream
+                InputStream str = ctx.getAssets().open("fop.jpg");
+                // create bitmap
+                Bitmap img = BitmapFactory.decodeStream(str);
+                act.runOnUiThread(() -> {
+                    wallpaper.setImageBitmap(img);
+                    wallpaper.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                });
+            } else {
+                // TODO: get user-provided wallpaper
+            }
+        } else {
+            // custom wallpaper is disabled, hide element
+            act.runOnUiThread(() -> {
+                wallpaper.setVisibility(ImageView.INVISIBLE);
+            });
+        }
     }
 }

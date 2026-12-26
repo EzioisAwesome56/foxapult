@@ -25,6 +25,9 @@ public class fopConfig {
     /**
      * 0 -> do not use custom text color
      * 1 -> use custom text color
+     * 2 -> use annoying test color
+     * 3 -> white
+     * 4 -> black
      */
     private int coloruse;
     /**

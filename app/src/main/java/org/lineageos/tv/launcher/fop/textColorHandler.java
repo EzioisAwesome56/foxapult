@@ -2,22 +2,14 @@ package org.lineageos.tv.launcher.fop;
 
 import android.app.Activity;
 import android.content.Context;
-import android.graphics.BlendMode;
-import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
 import android.os.Handler;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
-import androidx.core.content.ContextCompat;
-import androidx.recyclerview.widget.RecyclerView;
-import kotlin.Pair;
-import org.lineageos.tv.launcher.adapter.TvAdapter;
-import org.lineageos.tv.launcher.model.MainRowItem;
 
 import java.util.List;
 
@@ -25,12 +17,10 @@ public class textColorHandler {
 
     private static final int default_white = 0xFFFFFFFF;
     private static final int default_black = 0xFF000000;
-    // FIXME: test color made to be as annoying as possible
-    //          maybe remove later
     private static final int test_color = 0xFFf52891;
-    // todo: support custom colors as well
     public static void updateTextColors(Activity act, TextView view){
-        // TODO: choose what color to use based on settings
+        int new_color = getColor();
+        if (new_color == -1) return;
         // setup the color filter for this
         PorterDuffColorFilter filter = generateFilter();
         // handle drawables, if any
@@ -46,9 +36,11 @@ public class textColorHandler {
         });
     }
     public static void updateTextColors(TextView view, Context ctx){
+        int new_color = getColor();
+        if (new_color == -1) return; // do nothing
         // pretty much just update it, assuming we're allowed to do this outside the UI thread, anyway
         useUIThread(ctx, () -> {
-            view.setTextColor(getColor());
+            view.setTextColor(new_color);
         });
     }
 
@@ -59,9 +51,15 @@ public class textColorHandler {
      * @return the configured color for this object
      */
     private static int getColor(){
-        // TODO: this will actually read the configuration for
-        //      what color to actually use, eventually
-        return test_color;
+        int munch;
+        switch (fopUtils.fconfig.getColoruse()){
+            case 2 -> munch = test_color;
+            case 3 -> munch = default_white;
+            case 4 -> munch = default_black;
+            case 1 -> munch = fopUtils.fconfig.getColor();
+            default -> munch = -1;
+        }
+        return munch;
     }
     private static PorterDuffColorFilter generateFilter(){
         return new PorterDuffColorFilter(getColor(), PorterDuff.Mode.SRC_IN);
