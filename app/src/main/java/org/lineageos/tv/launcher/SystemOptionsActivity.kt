@@ -40,6 +40,7 @@ import kotlinx.coroutines.launch
 import org.lineageos.tv.launcher.ext.NetworkState
 import org.lineageos.tv.launcher.ext.getIcon
 import org.lineageos.tv.launcher.ext.networkCallbackFlow
+import org.lineageos.tv.launcher.fop.FopOptionsActivity
 import org.lineageos.tv.launcher.notification.NotificationAdapter
 import org.lineageos.tv.launcher.notification.NotificationUtils
 import org.lineageos.tv.launcher.notification.ServiceConnectionState
@@ -106,6 +107,11 @@ class SystemOptionsActivity : ModalActivity(R.layout.activity_system_options),
 
         allowNotificationAccessMaterialButton.setOnClickListener {
             startActivity(NOTIFICATION_SETTINGS)
+        }
+
+        // add in our options page
+        fopMaterialButton.setOnClickListener {
+            startActivity(Intent(this@SystemOptionsActivity, FopOptionsActivity::class.java))
         }
 
         notificationsVerticalGridView.adapter = notificationAdapter

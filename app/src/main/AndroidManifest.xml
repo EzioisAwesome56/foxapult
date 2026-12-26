@@ -93,6 +93,13 @@
             </intent-filter>
         </activity>
 
+        <activity
+                android:name=".fop.FopOptionsActivity"
+                android:exported="true"
+                android:launchMode="singleInstance"
+                android:theme="@style/Theme.Catapult.SideActivity">
+        </activity>
+
         <service
             android:name=".notification.TvNotificationListener"
             android:exported="false"
