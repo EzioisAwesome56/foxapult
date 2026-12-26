@@ -89,6 +89,7 @@ public class textColorHandler {
     }
 
     public static void updateImageColors(Activity act, ImageView b){
+        if (getColor() == -1) return;
         // get filter
         PorterDuffColorFilter filter = generateFilter();
         act.runOnUiThread(() ->{
