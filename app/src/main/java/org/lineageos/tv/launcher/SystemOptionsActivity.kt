@@ -68,6 +68,7 @@ class SystemOptionsActivity : ModalActivity(R.layout.activity_system_options),
     private val powerMaterialButton by lazy { findViewById<MaterialButton>(R.id.powerMaterialButton)!! }
     private val settingsButton by lazy { findViewById<MaterialButton>(R.id.settingsMaterialButton)!! }
     private val sleepMaterialButton by lazy { findViewById<MaterialButton>(R.id.sleepMaterialButton)!! }
+    private val fopMaterialButton by lazy { findViewById<MaterialButton>(R.id.fopMaterialButton)!! }
 
     private val notificationAdapter: NotificationAdapter by lazy { NotificationAdapter(this) }
 
@@ -120,9 +121,8 @@ class SystemOptionsActivity : ModalActivity(R.layout.activity_system_options),
             }
 
             powerMaterialButton.setOnClickListener {
-                // FIXME: maybe remove these buttons?
-                /*val wm = WindowManagerGlobal.getWindowManagerService()
-                wm?.showGlobalActions()*/
+                val wm = WindowManagerGlobal.getWindowManagerService()
+                wm?.showGlobalActions()
             }
         } else {
             sleepMaterialButton.visibility = View.GONE
