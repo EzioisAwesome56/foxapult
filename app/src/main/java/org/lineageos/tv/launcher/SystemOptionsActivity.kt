@@ -26,7 +26,7 @@ import android.text.SpannableString
 import android.util.Log
 import android.view.KeyEvent
 import android.view.View
-//import android.view.WindowManagerGlobal
+import android.view.WindowManagerGlobal
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.viewModels
@@ -111,13 +111,12 @@ class SystemOptionsActivity : ModalActivity(R.layout.activity_system_options),
 
         if (AppManager.isSystemApp(this)) {
             sleepMaterialButton.setOnClickListener {
-                // FIXME: idk how to make this work to compile in intellij; maybe just ignore it for now?
-                /*val pm: PowerManager = getSystemService(PowerManager::class.java) as PowerManager
+                val pm: PowerManager = getSystemService(PowerManager::class.java) as PowerManager
                 pm.goToSleep(
                     SystemClock.uptimeMillis(),
                     PowerManager.GO_TO_SLEEP_REASON_POWER_BUTTON,
                     0
-                )*/
+                )
             }
 
             powerMaterialButton.setOnClickListener {
