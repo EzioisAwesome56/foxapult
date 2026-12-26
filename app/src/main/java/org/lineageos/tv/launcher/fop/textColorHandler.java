@@ -18,6 +18,8 @@ public class textColorHandler {
     private static final int default_white = 0xFFFFFFFF;
     private static final int default_black = 0xFF000000;
     private static final int test_color = 0xFFf52891;
+    // for saving the actual real default as set by the operating system
+    private static int system_default = -48;
     public static void updateTextColors(Activity act, TextView view){
         int new_color = getColor();
         if (new_color == -1) return;
@@ -36,6 +38,10 @@ public class textColorHandler {
         });
     }
     public static void updateTextColors(TextView view, Context ctx){
+        if (system_default == -42){
+            // assuming whatever view we got already has a text color set
+            system_default = view.getCurrentTextColor();
+        }
         int new_color = getColor();
         if (new_color == -1) return; // do nothing
         // pretty much just update it, assuming we're allowed to do this outside the UI thread, anyway
