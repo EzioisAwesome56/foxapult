@@ -1,8 +1,10 @@
 package org.lineageos.tv.launcher.fop;
 
 import android.content.Context;
+import android.util.Log;
+import org.lineageos.tv.launcher.MainActivity;
 
-import java.io.File;
+import java.io.*;
 import java.util.List;
 
 public class fopConfig {
@@ -38,7 +40,19 @@ public class fopConfig {
     private int bguse;
 
     public fopConfig(List<String> lines){
-        // TODO: read our config file
+        // for each line, split by = and set values
+        for (String s : lines){
+            if (s.equals(header)) continue;
+            String[] cont = s.split("=");
+            switch (cont[0]){
+                case colortxt -> this.color = Integer.parseInt(cont[1]);
+                case colorusetxt -> this.coloruse = Integer.parseInt(cont[1]);
+                case bgprovtxt -> this.bgprov = Integer.parseInt(cont[1]);
+                case bgnametxt -> this.bgname = cont[1];
+                case bgusetxt -> this.bguse = Integer.parseInt(cont[1]);
+                default -> Log.d("FopConfig Parser", "warn: unknown key in config: " + cont[0]);
+            }
+        }
     }
     public fopConfig(){
         // generate a blank config
@@ -67,10 +81,21 @@ public class fopConfig {
         b.append(bgusetxt).append("=").append(bguse).append("\n");
         // barf it into string
         String oof = b.toString();
-        // TODO: actually save this to disk
+        // open the file and then write to it
+        try {
+            FileOutputStream fstream = new FileOutputStream(h, false);
+            OutputStreamWriter write = new OutputStreamWriter(fstream);
+            write.write(oof);
+            // clean up
+            write.flush();
+            write.close();
+            fstream.close();
+        } catch (Exception e) {
+            throw new RuntimeException("Error while trying to save", e);
+        }
     }
 
-    public static fopConfig loadConfiguration(Context ctx){
+    public static fopConfig loadConfiguration(Context ctx) throws IOException {
         fopConfig fop;
         File h = new File(ctx.getFilesDir(), filename);
         if (!(h.exists())){
@@ -78,8 +103,13 @@ public class fopConfig {
             fop = new fopConfig();
             fop.save(ctx);
         } else {
-            // TODO: get list of strings to then use to load config with
-            fop = null;
+            // get input stream of file
+            FileInputStream fstream = new FileInputStream(h);
+            // read that shit in
+            List<String> content = fopUtils.inputstreamToStringList(fstream);
+            fstream.close();
+            // get the config from that
+            fop = new fopConfig(content);
         }
         return fop;
     }

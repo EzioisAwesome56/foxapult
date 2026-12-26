@@ -15,7 +15,6 @@ import android.transition.Slide
 import android.transition.TransitionManager
 import android.view.Gravity
 import android.view.View
-import android.widget.Adapter
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -45,6 +44,7 @@ import org.lineageos.tv.launcher.ext.getIcon
 import org.lineageos.tv.launcher.ext.homeRoleRequestDialogDismissed
 import org.lineageos.tv.launcher.ext.roleCanBeRequested
 import org.lineageos.tv.launcher.fop.BackgroundUtils
+import org.lineageos.tv.launcher.fop.fopUtils
 import org.lineageos.tv.launcher.fop.textColorHandler
 import org.lineageos.tv.launcher.model.AppInfo
 import org.lineageos.tv.launcher.model.InternalChannel
@@ -192,6 +192,8 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
     @Suppress("RestrictedApi")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // init our shit
+        fopUtils.foxInit(this.applicationContext, this)
         // run a bunch of our shit to do what we want with the launcher's UI
         this.updateWallpaper(this.applicationContext, this, this.tvWallpaper)
 
