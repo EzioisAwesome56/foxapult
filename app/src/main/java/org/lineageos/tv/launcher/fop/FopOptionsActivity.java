@@ -31,6 +31,9 @@ public class FopOptionsActivity extends ModalActivity {
     private Spinner wallpaperList;
     private Spinner scaleList;
 
+    // variables to hold access to anything else we might need
+    private ArrayAdapter<String> walls;
+
 
     public FopOptionsActivity(){
         super(R.layout.fopoptions);
@@ -54,9 +57,9 @@ public class FopOptionsActivity extends ModalActivity {
         this.defaultWall.setChecked(cfg.getBgprov() == 0);
         // setup the spinners
         String[] wallpapers = BackgroundUtils.getListOfWallpapers(this.getBaseContext());
-        ArrayAdapter<String> walls = new ArrayAdapter<>(this, R.layout.spinner_list, wallpapers);
-        walls.setDropDownViewResource(R.layout.spinner_list);
-        this.wallpaperList.setAdapter(walls);
+        this.walls = new ArrayAdapter<>(this, R.layout.spinner_list, wallpapers);
+        this.walls.setDropDownViewResource(R.layout.spinner_list);
+        this.wallpaperList.setAdapter(this.walls);
         int cur = Arrays.asList(wallpapers).indexOf(cfg.getBgname());
         // bounds checking
         if (cur < 0) cur = 0;
@@ -91,7 +94,10 @@ public class FopOptionsActivity extends ModalActivity {
                 fopUtils.fconfig.setBguse(enableBg);
                 fopUtils.fconfig.setBgprov(defaultWall.isChecked() ? 0 : 1);
                 fopUtils.fconfig.setScaletype(scaleList.getSelectedItemPosition());
-                fopUtils.fconfig.setBgname(wallpapers[wallpaperList.getSelectedItemPosition()]);
+                // HOTFIX: starting with an empty list of wallpapers, importing one, then saving will fail until
+                // saved again. this addresses that by making sure the String[] is not stale
+                String[] giantaugh = BackgroundUtils.getListOfWallpapers(getApplicationContext());
+                fopUtils.fconfig.setBgname(giantaugh[wallpaperList.getSelectedItemPosition()]);
                 // TODO: implement and save the rest of the options
                 fopUtils.fconfig.save(getBaseContext());
                 Intent update = new Intent(getApplicationContext(), MainActivity.class);
@@ -100,6 +106,16 @@ public class FopOptionsActivity extends ModalActivity {
                 finish();
             }
         });
+    }
+
+    private void updateWallpaperList(){
+        String[] barf = BackgroundUtils.getListOfWallpapers(this.getApplicationContext());
+        this.walls = new ArrayAdapter<>(this, R.layout.spinner_list, barf);
+        this.walls.setDropDownViewResource(R.layout.spinner_list);
+        this.wallpaperList.setAdapter(this.walls);
+        // reset the selection to 0
+        this.wallpaperList.setSelection(0);
+        this.wallpaperList.invalidate();
     }
 
     private static final int SELECT_IMAGE = 1;
@@ -119,6 +135,8 @@ public class FopOptionsActivity extends ModalActivity {
                     BackgroundUtils.copyBackgroundToStore(this, in, mimetype);
                     // clean up
                     in.close();
+                    // update list of wallpapers
+                    this.updateWallpaperList();
                 } catch (IOException e){
                     Toast.makeText(this, "Error trying to open InputStream: " +e.getMessage(), Toast.LENGTH_LONG).show();
                 }
