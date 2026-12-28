@@ -7,4 +7,7 @@
     <exception package="org.lineageos.tv.launcher">
         <permission name="android.permission.READ_TV_LISTINGS" />
     </exception>
+    <exception package="org.lineageos.tv.launcher.fop">
+        <permission name="android.permission.READ_MEDIA_IMAGES" />
+    </exception>
 </exceptions>

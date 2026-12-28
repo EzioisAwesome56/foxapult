@@ -62,4 +62,6 @@
     <string name="fox_usedefaultwall">Use Default Wallpaper</string>
     <string name="fox_importwallpaper">Choose Custom Wallpaper</string>
     <string name="fox_saveoptions">Save and Apply settings</string>
+    <string name="fox_wallpapers">Selected Wallpaper: </string>
+    <string name="fox_scaletype">Scaling Type: </string>
 </resources>

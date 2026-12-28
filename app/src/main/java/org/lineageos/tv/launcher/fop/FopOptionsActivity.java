@@ -8,6 +8,8 @@ import android.os.Bundle;
 
 import android.provider.MediaStore;
 import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.Spinner;
 import android.widget.Toast;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.materialswitch.MaterialSwitch;
@@ -17,6 +19,7 @@ import org.lineageos.tv.launcher.R;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Arrays;
 
 public class FopOptionsActivity extends ModalActivity {
 
@@ -25,6 +28,8 @@ public class FopOptionsActivity extends ModalActivity {
     private MaterialButton importWall;
     private MaterialButton saveSettings;
     private MaterialSwitch defaultWall;
+    private Spinner wallpaperList;
+    private Spinner scaleList;
 
 
     public FopOptionsActivity(){
@@ -40,6 +45,26 @@ public class FopOptionsActivity extends ModalActivity {
         this.importWall = findViewById(R.id.importWall);
         this.saveSettings = findViewById(R.id.saveSettings);
         this.defaultWall = findViewById(R.id.defaultWall);
+        this.wallpaperList = findViewById(R.id.wallpaperList);
+        this.scaleList = findViewById(R.id.scaleType);
+
+        fopConfig cfg = fopUtils.fconfig;
+        // set controls to the options they are currently saved as
+        this.enableWall.setChecked(cfg.getBguse() == 1);
+        this.defaultWall.setChecked(cfg.getBgprov() == 0);
+        // setup the spinners
+        String[] wallpapers = BackgroundUtils.getListOfWallpapers(this.getBaseContext());
+        ArrayAdapter<String> walls = new ArrayAdapter<>(this, R.layout.spinner_list, wallpapers);
+        walls.setDropDownViewResource(R.layout.spinner_list);
+        this.wallpaperList.setAdapter(walls);
+        int cur = Arrays.asList(wallpapers).indexOf(cfg.getBgname());
+        // bounds checking
+        if (cur < 0) cur = 0;
+        this.wallpaperList.setSelection(cur);
+        ArrayAdapter<String> scales = new ArrayAdapter<>(this, R.layout.spinner_list, BackgroundUtils.scale_types);
+        scales.setDropDownViewResource(R.layout.spinner_list);
+        this.scaleList.setAdapter(scales);
+        this.scaleList.setSelection(cfg.getScaletype());
 
         // register on click handlers
         this.importWall.setOnClickListener(new View.OnClickListener() {
@@ -64,19 +89,15 @@ public class FopOptionsActivity extends ModalActivity {
                     enableBg = 0;
                 }
                 fopUtils.fconfig.setBguse(enableBg);
-                int wall;
-                if (defaultWall.isChecked()){
-                    wall = 0;
-                } else {
-                    wall = 1;
-                }
-                fopUtils.fconfig.setBgprov(wall);
+                fopUtils.fconfig.setBgprov(defaultWall.isChecked() ? 0 : 1);
+                fopUtils.fconfig.setScaletype(scaleList.getSelectedItemPosition());
+                fopUtils.fconfig.setBgname(wallpapers[wallpaperList.getSelectedItemPosition()]);
                 // TODO: implement and save the rest of the options
                 fopUtils.fconfig.save(getBaseContext());
-                // TODO: update more then just the wallpaper when save is clicked.
                 Intent update = new Intent(getApplicationContext(), MainActivity.class);
-                update.putExtra("bruh", 0);
+                update.putExtra("bruh", 1);
                 startActivity(update);
+                finish();
             }
         });
     }

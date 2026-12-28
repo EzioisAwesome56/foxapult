@@ -19,6 +19,7 @@ public class fopConfig {
     private static final String bgprovtxt = "bgprov";
     private static final String bgnametxt = "bgname";
     private static final String bgusetxt = "bguse";
+    private static final String scaletxt = "scale";
 
     // options in the fop config
     private int color;
@@ -41,6 +42,16 @@ public class fopConfig {
      * 1 -> use wallpaper
      */
     private int bguse;
+    /**
+     * 0 -> center
+     * 1 -> center crop
+     * 2 -> center inside
+     * 3 -> fit center
+     * 4 -> fit end
+     * 5 -> fit start
+     * 6 -> fit xy
+     */
+    private int scaletype;
 
     public fopConfig(List<String> lines){
         // for each line, split by = and set values
@@ -53,6 +64,7 @@ public class fopConfig {
                 case bgprovtxt -> this.bgprov = Integer.parseInt(cont[1]);
                 case bgnametxt -> this.bgname = cont[1];
                 case bgusetxt -> this.bguse = Integer.parseInt(cont[1]);
+                case scaletxt -> this.scaletype = Integer.parseInt(cont[1]);
                 default -> Log.d("FopConfig Parser", "warn: unknown key in config: " + cont[0]);
             }
         }
@@ -64,6 +76,7 @@ public class fopConfig {
         this.bgprov = 0;
         this.bgname = "egg";
         this.bguse = 0;
+        this.scaletype = 1;
     }
 
     // saves config to disk
@@ -82,6 +95,7 @@ public class fopConfig {
         b.append(bgprovtxt).append("=").append(bgprov).append("\n");
         b.append(bgnametxt).append("=").append(bgname).append("\n");
         b.append(bgusetxt).append("=").append(bguse).append("\n");
+        b.append(scaletxt).append("=").append(scaletype).append("\n");
         // barf it into string
         String oof = b.toString();
         // open the file and then write to it
@@ -148,5 +162,11 @@ public class fopConfig {
     }
     public void setBguse(int bguse) {
         this.bguse = bguse;
+    }
+    public int getScaletype() {
+        return this.scaletype;
+    }
+    public void setScaletype(int scaletype) {
+        this.scaletype = scaletype;
     }
 }

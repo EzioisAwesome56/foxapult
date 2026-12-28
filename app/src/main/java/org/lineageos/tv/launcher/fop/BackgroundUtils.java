@@ -7,6 +7,8 @@ import android.graphics.BitmapFactory;
 import android.widget.ImageView;
 
 import java.io.*;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 public class BackgroundUtils {
 
@@ -25,6 +27,13 @@ public class BackgroundUtils {
                 img = BitmapFactory.decodeStream(str);
                 str.close();
             } else {
+                if (fopUtils.fconfig.getBgname().equals("none")){
+                    // they do not have a custom wallpaper set, don't even bother
+                    act.runOnUiThread(() -> {
+                        wallpaper.setVisibility(ImageView.INVISIBLE);
+                    });
+                    return;
+                }
                 // get a handle on the folder where we store the custom wallpapers
                 File h = new File(ctx.getFilesDir(), foldname);
                 // then, do sanity checks on the actual file
@@ -38,10 +47,9 @@ public class BackgroundUtils {
                 img = BitmapFactory.decodeStream(in);
                 in.close();
             }
-            // TODO: support configuring scale types
             act.runOnUiThread(() -> {
                 wallpaper.setImageBitmap(img);
-                wallpaper.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                wallpaper.setScaleType(getScaler());
                 if (wallpaper.getVisibility() == ImageView.INVISIBLE){
                     // make it visible if it is not yet
                     wallpaper.setVisibility(ImageView.VISIBLE);
@@ -54,6 +62,32 @@ public class BackgroundUtils {
                 wallpaper.setVisibility(ImageView.INVISIBLE);
             });
         }
+    }
+
+    // used for scale type options n stuff
+    public static final String[] scale_types = new String[]{
+            "Center",
+            "Center Crop",
+            "Center Inside",
+            "Fit Center",
+            "Fit End",
+            "Fit Start",
+            "Fit XY"
+    };
+    private static ImageView.ScaleType getScaler(){
+        ImageView.ScaleType type;
+        switch (fopUtils.fconfig.getScaletype()){
+            case 0 -> type = ImageView.ScaleType.CENTER;
+            case 1 -> type = ImageView.ScaleType.CENTER_CROP;
+            case 2 -> type = ImageView.ScaleType.CENTER_INSIDE;
+            case 3 -> type = ImageView.ScaleType.FIT_CENTER;
+            case 4 -> type = ImageView.ScaleType.FIT_END;
+            case 5 -> type = ImageView.ScaleType.FIT_START;
+            case 6 -> type = ImageView.ScaleType.FIT_XY;
+            // fallback; center_crop is a good choice
+            default -> type = ImageView.ScaleType.CENTER_CROP;
+        }
+        return type;
     }
 
     /**
@@ -95,5 +129,26 @@ public class BackgroundUtils {
         // now, we update the config with this new file
         fopUtils.fconfig.setBgname(dest.getName());
         fopUtils.fconfig.save(ctx);
+    }
+
+    /**
+     * gets a list of filenames of installed wallpapers
+     * @param ctx context
+     * @return array of strings
+     */
+    public static String[] getListOfWallpapers(Context ctx){
+        // get handle on the folder
+        File h = new File(ctx.getFilesDir(), foldname);
+        ArrayList<String> names = new ArrayList<>();
+        for (File f : h.listFiles()){
+            String g = f.getName();
+            names.add(g);
+        }
+        if (names.isEmpty()){
+            // add fallback to make sure nothing crashes
+            names.add("none");
+        }
+        // return that list
+        return names.toArray(new String[0]);
     }
 }

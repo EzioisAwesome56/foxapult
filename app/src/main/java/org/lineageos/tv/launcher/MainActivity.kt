@@ -184,11 +184,6 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
         askForHomeRoleIfNeeded()
     }
 
-    // just so we don't have to repeat the same code a billion times
-    fun updateWallpaper(ctx: Context, act: Activity, view: ImageView){
-        BackgroundUtils.loadBackground(ctx, view, act)
-    }
-
     /**
      * realized what the fuck is the point of calling this function when
      * we need to provide it context anyway, so now we can just do this instead. yay!
@@ -202,8 +197,8 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
         super.onCreate(savedInstanceState)
         // init our shit
         fopUtils.foxInit(this.applicationContext, this)
-        // run a bunch of our shit to do what we want with the launcher's UI
-        this.updateWallpaper(this.applicationContext, this, this.tvWallpaper)
+        // update the wallpaper displayed here
+        this.updateWallpaperOutsideCaller()
 
         settingButton.setOnClickListener {
             startActivity(Intent(android.provider.Settings.ACTION_SETTINGS))
@@ -274,8 +269,12 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
         val fdghsjk = i.getIntExtra("bruh", -1)
         if (fdghsjk == -1) return
         if (fdghsjk == 0){
+            // TODO: maybe we don't need this? 1 does both in a single call
             // update background
             this.updateWallpaperOutsideCaller();
+        } else if (fdghsjk == 1){
+            // regenerate this entire view?
+            this.recreate()
         } else {
             fopUtils.displayErrorToastCtx("Unknown intent passed to main activity!", this.applicationContext)
         }
