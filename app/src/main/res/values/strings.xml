@@ -64,4 +64,5 @@
     <string name="fox_saveoptions">Save and Apply settings</string>
     <string name="fox_wallpapers">Selected Wallpaper: </string>
     <string name="fox_scaletype">Scaling Type: </string>
+    <string name="fox_pickphoto">Please Select a photo</string>
 </resources>
