@@ -74,7 +74,7 @@ public class FopOptionsActivity extends ModalActivity {
             @Override
             public void onClick(View v) {
                 Intent munch = new Intent();
-                String[] types = new String[]{"image/jpeg", "image/png", "image/webp"};
+                String[] types = new String[]{"image/jpeg", "image/png", "image/webp", "image/bmp"};
                 munch.setType("image/*");
                 munch.putExtra(Intent.EXTRA_MIME_TYPES, types);
                 munch.setAction(Intent.ACTION_GET_CONTENT);

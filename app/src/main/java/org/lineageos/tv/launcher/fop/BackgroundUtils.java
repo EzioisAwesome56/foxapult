@@ -103,6 +103,7 @@ public class BackgroundUtils {
             case "image/jpeg" -> out = ".jpg";
             case "image/png" -> out = ".png";
             case "image/webp" -> out = ".webp";
+            case "image/bmp" -> out = ".bmp";
             default -> throw new RuntimeException("Unknown image type provided!");
         }
         return out;
