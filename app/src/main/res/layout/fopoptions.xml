@@ -214,12 +214,56 @@
                                     android:textColor="@android:color/black"/>
                             <SeekBar
                                     android:layout_width="match_parent"
-                                    android:layout_height="match_parent" android:id="@+id/blueSlide"/>
+                                    android:layout_height="match_parent" android:id="@+id/blueSlide" android:max="255"
+                            />
                         </TableRow>
                     </TableRow>
                     <TableRow
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"/>
+                            android:layout_height="match_parent">
+                        <TableRow
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent">
+                            <TextView
+                                    android:text="@string/fox_red"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content" android:id="@+id/textView8"
+                                    android:textSize="@dimen/foxOptionTextSize"
+                                    android:textColor="@android:color/black"/>
+                            <SeekBar
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent" android:id="@+id/redSlide" android:max="255"/>
+                        </TableRow>
+                    </TableRow>
+                    <TableRow
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent">
+                        <TableRow
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent">
+                            <TextView
+                                    android:text="@string/fox_green"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content" android:id="@+id/textView9"
+                                    android:textSize="@dimen/foxOptionTextSize"
+                                    android:textColor="@android:color/black"/>
+                            <SeekBar
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent" android:id="@+id/greenSlide"
+                                    android:max="255"/>
+                        </TableRow>
+                    </TableRow>
+                    <TableRow
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent">
+                        <com.google.android.material.button.MaterialButton
+                                android:text="@string/fox_colorpreview"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent" android:id="@+id/colorPreview"
+                                android:textSize="@dimen/foxOptionTextSize"
+                                android:backgroundTint="@android:color/holo_red_dark"
+                                android:backgroundTintMode="src_in"/>
+                    </TableRow>
                     <TableRow
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"/>

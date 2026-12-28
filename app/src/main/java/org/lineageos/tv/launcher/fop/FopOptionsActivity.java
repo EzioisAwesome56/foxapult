@@ -1,14 +1,11 @@
 package org.lineageos.tv.launcher.fop;
 
 import android.Manifest;
-import android.content.ContentUris;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.database.Cursor;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
-
-import android.provider.MediaStore;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.SeekBar;
@@ -24,6 +21,7 @@ import org.lineageos.tv.launcher.R;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Arrays;
+import java.util.HexFormat;
 
 public class FopOptionsActivity extends ModalActivity {
 
@@ -32,12 +30,15 @@ public class FopOptionsActivity extends ModalActivity {
     private MaterialButton importWall;
     private MaterialButton saveSettings;
     private MaterialButton importWallTv;
+    private MaterialButton colorPreview;
     private MaterialSwitch defaultWall;
     private MaterialSwitch customTextColor;
     private Spinner wallpaperList;
     private Spinner scaleList;
     private Spinner textColorList;
     private SeekBar blueBar;
+    private SeekBar redBar;
+    private SeekBar greenBar;
 
     // variables to hold access to anything else we might need
     private ArrayAdapter<String> walls;
@@ -62,6 +63,9 @@ public class FopOptionsActivity extends ModalActivity {
         this.blueBar = findViewById(R.id.blueSlide);
         this.customTextColor = findViewById(R.id.custTextColor);
         this.textColorList = findViewById(R.id.textColors);
+        this.redBar = findViewById(R.id.redSlide);
+        this.greenBar = findViewById(R.id.greenSlide);
+        this.colorPreview = findViewById(R.id.colorPreview);
 
         fopConfig cfg = fopUtils.fconfig;
         // set controls to the options they are currently saved as
@@ -86,6 +90,37 @@ public class FopOptionsActivity extends ModalActivity {
         coladapter.setDropDownViewResource(R.layout.spinner_list);
         this.textColorList.setAdapter(coladapter);
         this.textColorList.setSelection(cfg.getColoruse() - 1);
+        // get the colors as ints from everything
+        int base_color = cfg.getColor();
+        int red = Color.red(base_color);
+        int green = Color.green(base_color);
+        int blue = Color.blue(base_color);
+        this.redBar.setProgress(red);
+        this.blueBar.setProgress(blue);
+        this.greenBar.setProgress(green);
+        SeekBar.OnSeekBarChangeListener junk = new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                updateColorPreview();
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+                // do nothing, we don't care
+                return;
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+                // we also don't care
+                return;
+            }
+        };
+        this.redBar.setOnSeekBarChangeListener(junk);
+        this.blueBar.setOnSeekBarChangeListener(junk);
+        this.greenBar.setOnSeekBarChangeListener(junk);
+        // update the color preview also
+        this.updateColorPreview();
 
 
         // register on click handlers
@@ -119,6 +154,7 @@ public class FopOptionsActivity extends ModalActivity {
                 String[] giantaugh = BackgroundUtils.getListOfWallpapers(getApplicationContext());
                 fopUtils.fconfig.setBgname(giantaugh[wallpaperList.getSelectedItemPosition()]);
                 fopUtils.fconfig.setColoruse(textColorList.getSelectedItemPosition() + 1);
+                fopUtils.fconfig.setColor(makeARGBint());
                 // TODO: implement and save the rest of the options
                 fopUtils.fconfig.save(getBaseContext());
                 Intent update = new Intent(getApplicationContext(), MainActivity.class);
@@ -138,6 +174,22 @@ public class FopOptionsActivity extends ModalActivity {
             // dangit we dont have the permissions we need, time to fix that
             requestPermissions(new String[]{Manifest.permission.READ_MEDIA_IMAGES}, 2);
         }
+    }
+
+    private void updateColorPreview(){
+        int color = this.makeARGBint();
+        // update the preview with this new slop color
+        this.colorPreview.setBackgroundColor(color);
+    }
+    private int makeARGBint(){
+        // alpha sucks so we ignore it
+        String alpha = "FF";
+        String red = Integer.toHexString(this.redBar.getProgress());
+        String blue = Integer.toHexString(this.blueBar.getProgress());
+        String green = Integer.toHexString(this.greenBar.getProgress());
+        // combine into ARGB
+        String argb = alpha + red + green + blue;
+        return HexFormat.fromHexDigits(argb);
     }
 
     private void updateWallpaperList(){
