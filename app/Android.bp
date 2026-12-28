@@ -39,6 +39,7 @@ android_app {
         "androidx.lifecycle_lifecycle-runtime-ktx",
         "androidx.preference_preference",
         "androidx.tvprovider_tvprovider",
+        "androidx.recyclerview_recyclerview",
         "com.google.android.material_material",
         "Catapult_io.coil-kt_coil",
         "kotlin-stdlib",
