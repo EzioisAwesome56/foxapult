@@ -13,6 +13,7 @@ import androidx.appcompat.content.res.AppCompatResources
 import org.lineageos.tv.launcher.AddFavoriteActivity
 import org.lineageos.tv.launcher.ModifyChannelsActivity
 import org.lineageos.tv.launcher.R
+import org.lineageos.tv.launcher.fop.FopOptionsActivity
 import org.lineageos.tv.launcher.model.ActivityLauncher
 import org.lineageos.tv.launcher.model.Launchable
 import org.lineageos.tv.launcher.view.FavoriteCard
@@ -149,6 +150,15 @@ class FavoritesAdapter : TvAdapter<Launchable, FavoriteCard>() {
                 AppCompatResources.getDrawable(context, R.drawable.ic_settings)!!,
                 context,
                 Intent(context, ModifyChannelsActivity::class.java)
+            )
+        }
+        // Why not throw it in the main row with the favorites section as well? seems reasonable
+        fun createFoxapultEntry(context: Context): Launchable {
+            return ActivityLauncher(
+                context.getString(R.string.fox_foxapultsettings),
+                AppCompatResources.getDrawable(context, R.drawable.extension)!!,
+                context,
+                Intent(context, FopOptionsActivity::class.java)
             )
         }
     }

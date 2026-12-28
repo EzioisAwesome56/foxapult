@@ -8,7 +8,7 @@ I want to like LineageOS's Catapult launcher, its well built, small and too the 
 So I forked it and bolted that on, along with Custom Text Colors, to address unreadable text if you set a wallpaper that makes white text unreadable.
 
 ## How to use
-Should work just as normal Catapult does. To access the new features, navigate to the notification bell icon in the top right, then in the slide out popup, select the puzzle-piece button. This will open the settings page for Foxapult, allowing access to the new options.
+Should work just as normal Catapult does. To access the new features, navigate to the notification bell icon in the top right, then in the slide out popup, select the puzzle-piece button. This will open the settings page for Foxapult, allowing access to the new options. You can also open this page from the puzzle piece icon in the favorites row, next to the "Modify Channels" button.
 
 ## Android Support
 Tested on Android 16, the build.gradle file suggests it might run on Android 12, based on the MinSDK setting, but I have not personally tested it.

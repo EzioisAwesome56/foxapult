@@ -73,4 +73,5 @@
     <string name="fox_textsetting">Pick Text Color:</string>
     <string name="fox_colorpreview">Custom Color Preview</string>
     <string name="fox_informtion">Credits/License Information</string>
+    <string name="fox_foxapultsettings">Foxapult Settings</string>
 </resources>
