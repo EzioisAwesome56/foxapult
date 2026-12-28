@@ -72,7 +72,7 @@ public class BackgroundUtils {
             "Fit Center",
             "Fit End",
             "Fit Start",
-            "Fit XY"
+            "Stretch"
     };
     private static ImageView.ScaleType getScaler(){
         ImageView.ScaleType type;
