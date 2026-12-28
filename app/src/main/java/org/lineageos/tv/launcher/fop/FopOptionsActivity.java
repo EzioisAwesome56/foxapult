@@ -1,6 +1,8 @@
 package org.lineageos.tv.launcher.fop;
 
 import android.Manifest;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
@@ -22,6 +24,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Arrays;
 import java.util.HexFormat;
+import java.util.List;
 
 public class FopOptionsActivity extends ModalActivity {
 
@@ -30,6 +33,7 @@ public class FopOptionsActivity extends ModalActivity {
     private MaterialButton importWall;
     private MaterialButton saveSettings;
     private MaterialButton importWallTv;
+    private MaterialButton infoButton;
     private MaterialButton colorPreview;
     private MaterialSwitch defaultWall;
     private MaterialSwitch customTextColor;
@@ -66,6 +70,7 @@ public class FopOptionsActivity extends ModalActivity {
         this.redBar = findViewById(R.id.redSlide);
         this.greenBar = findViewById(R.id.greenSlide);
         this.colorPreview = findViewById(R.id.colorPreview);
+        this.infoButton = findViewById(R.id.infoButton);
 
         fopConfig cfg = fopUtils.fconfig;
         // set controls to the options they are currently saved as
@@ -161,6 +166,41 @@ public class FopOptionsActivity extends ModalActivity {
                 update.putExtra("bruh", 1);
                 startActivity(update);
                 finish();
+            }
+        });
+        this.infoButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                try {
+                    // load text file
+                    String content;
+                    InputStream str = getBaseContext().getAssets().open("credits.txt");
+                    List<String> donk = fopUtils.inputstreamToStringList(str);
+                    StringBuilder b = new StringBuilder();
+                    for (String jelly : donk){
+                        b.append(jelly).append("\n");
+                    }
+                    // cleanup
+                    str.close();
+                    content = b.toString();
+                    runOnUiThread(() -> {
+                        AlertDialog.Builder munch = new AlertDialog.Builder(FopOptionsActivity.this);
+                        munch.setMessage(content);
+                        munch.setTitle("Credits and License");
+                        munch.setCancelable(true);
+                        munch.setPositiveButton("Close", new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                dialog.dismiss();
+                            }
+                        });
+                        // show the thing
+                        AlertDialog crack = munch.create();
+                        crack.show();
+                    });
+                } catch (IOException e){
+                    fopUtils.displayErrorToastCtx("Error trying to load credits.txt", getApplicationContext());
+                }
             }
         });
     }

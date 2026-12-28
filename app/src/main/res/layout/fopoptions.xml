@@ -276,6 +276,16 @@
                                 android:layout_height="wrap_content" android:id="@+id/saveSettings"
                                 android:textSize="@dimen/foxOptionTextSize"/>
                     </TableRow>
+                    <TableRow
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" android:backgroundTint="#255817">
+                        <com.google.android.material.button.MaterialButton
+                                android:text="@string/fox_informtion"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent" android:id="@+id/infoButton"
+                                android:textSize="@dimen/foxOptionTextSize" app:backgroundTint="#0F4119"
+                                android:textColor="@android:color/white"/>
+                    </TableRow>
                 </TableLayout>
             </ScrollView>
         </androidx.constraintlayout.widget.ConstraintLayout>
