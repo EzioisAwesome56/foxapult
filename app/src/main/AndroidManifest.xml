@@ -100,6 +100,11 @@
                 android:launchMode="singleInstance"
                 android:theme="@style/Theme.Catapult.SideActivity">
         </activity>
+        <activity
+                android:name=".fop.fop_TVImagePicker"
+                android:exported="true"
+                android:launchMode="singleInstance">
+        </activity>
 
         <service
             android:name=".notification.TvNotificationListener"

@@ -16,6 +16,7 @@ material = "1.9.0"
 preference = "1.2.1"
 tvprovider = "1.0.0"
 generateBp = "+"
+recyclerview = "1.4.0"
 
 [libraries]
 androidx-activity-ktx = { group = "androidx.activity", name = "activity-ktx", version.ref = "activity" }
@@ -27,6 +28,7 @@ androidx-preference = { group = "androidx.preference", name = "preference", vers
 androidx-tvprovider = { group = "androidx.tvprovider", name = "tvprovider", version.ref = "tvprovider" }
 coil = { group = "io.coil-kt", name = "coil", version.ref = "coil" }
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+androidx-recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version.ref = "recyclerview" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

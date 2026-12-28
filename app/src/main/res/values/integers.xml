@@ -5,4 +5,5 @@
 -->
 <resources>
     <integer name="notification_swipe_anim_duration">200</integer>
+    <integer name="fox_thumbnailsize">500</integer>
 </resources>

@@ -1,7 +1,9 @@
 package org.lineageos.tv.launcher.fop;
 
+import android.Manifest;
 import android.content.ContentUris;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
@@ -11,6 +13,7 @@ import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Spinner;
 import android.widget.Toast;
+import androidx.core.content.ContextCompat;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.materialswitch.MaterialSwitch;
 import org.lineageos.tv.launcher.MainActivity;
@@ -27,6 +30,7 @@ public class FopOptionsActivity extends ModalActivity {
     private MaterialSwitch enableWall;
     private MaterialButton importWall;
     private MaterialButton saveSettings;
+    private MaterialButton importWallTv;
     private MaterialSwitch defaultWall;
     private Spinner wallpaperList;
     private Spinner scaleList;
@@ -50,6 +54,7 @@ public class FopOptionsActivity extends ModalActivity {
         this.defaultWall = findViewById(R.id.defaultWall);
         this.wallpaperList = findViewById(R.id.wallpaperList);
         this.scaleList = findViewById(R.id.scaleType);
+        this.importWallTv = findViewById(R.id.startTvPicker);
 
         fopConfig cfg = fopUtils.fconfig;
         // set controls to the options they are currently saved as
@@ -81,6 +86,12 @@ public class FopOptionsActivity extends ModalActivity {
                 startActivityForResult(Intent.createChooser(munch, "Select Picture"), SELECT_IMAGE);
             }
         });
+        this.importWallTv.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                runTvPhotopicker();
+            }
+        });
         this.saveSettings.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -106,6 +117,17 @@ public class FopOptionsActivity extends ModalActivity {
                 finish();
             }
         });
+    }
+
+    private void runTvPhotopicker(){
+        if (ContextCompat.checkSelfPermission(getBaseContext(), Manifest.permission.READ_MEDIA_IMAGES) == PackageManager.PERMISSION_GRANTED){
+            // just do it
+            Intent munch = new Intent(getApplicationContext(), fop_TVImagePicker.class);
+            startActivityForResult(munch, SELECT_IMAGE);
+        } else {
+            // dangit we dont have the permissions we need, time to fix that
+            requestPermissions(new String[]{Manifest.permission.READ_MEDIA_IMAGES}, 2);
+        }
     }
 
     private void updateWallpaperList(){
@@ -142,26 +164,5 @@ public class FopOptionsActivity extends ModalActivity {
                 }
             }
         }
-    }
-
-
-
-    /**
-     * Android TV doesn't seem to have the greatest support for picking files
-     * So as a fallback, we will program our own custom file picker that is just for media
-     * @return
-     */
-    private String TVPickPhoto(){
-        String[] proj = new String[]{MediaStore.Images.Media._ID, MediaStore.Images.Media.DISPLAY_NAME, MediaStore.Images.Media.SIZE, MediaStore.Images.Media.DATE_MODIFIED};
-        String sel = MediaStore.Images.Media.SIZE + " > ?";
-        String[] args = new String[]{"1"};
-        String sort = MediaStore.Images.Media.DATE_MODIFIED + " DESC";
-        Cursor munch = getContentResolver().query(MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL), proj, sel, args, sort);
-        int idcol = munch.getColumnIndexOrThrow(MediaStore.Images.Media._ID);
-        while (munch.moveToNext()){
-            Uri h = ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, munch.getLong(idcol));
-            System.out.println("gamer grime");
-        }
-        return "Gamer Grime";
     }
 }
