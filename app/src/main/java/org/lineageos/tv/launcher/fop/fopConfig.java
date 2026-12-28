@@ -16,12 +16,18 @@ public class fopConfig {
     // sections in the config file
     private static final String colortxt = "txtcol";
     private static final String colorusetxt = "coloruse";
+    private static final String colorentxt = "colorenable";
     private static final String bgprovtxt = "bgprov";
     private static final String bgnametxt = "bgname";
     private static final String bgusetxt = "bguse";
     private static final String scaletxt = "scale";
 
     // options in the fop config
+    /**
+     * 0 -> no custom text colors
+     * 1 -> enable custom text colors
+     */
+    private int coloren;
     private int color;
     /**
      * 0 -> do not use custom text color
@@ -65,6 +71,7 @@ public class fopConfig {
                 case bgnametxt -> this.bgname = cont[1];
                 case bgusetxt -> this.bguse = Integer.parseInt(cont[1]);
                 case scaletxt -> this.scaletype = Integer.parseInt(cont[1]);
+                case colorentxt -> this.coloren = Integer.parseInt(cont[1]);
                 default -> Log.d("FopConfig Parser", "warn: unknown key in config: " + cont[0]);
             }
         }
@@ -72,11 +79,12 @@ public class fopConfig {
     public fopConfig(){
         // generate a blank config
         this.color = 0xFFcdf180;
-        this.coloruse = 0;
+        this.coloruse = 3;
         this.bgprov = 0;
         this.bgname = "egg";
         this.bguse = 0;
         this.scaletype = 1;
+        this.coloren = 0;
     }
 
     // saves config to disk
@@ -90,12 +98,13 @@ public class fopConfig {
         // make new stringbuilder
         StringBuilder b = new StringBuilder();
         b.append(header).append("\n");
-        b.append(colortxt).append("=").append(color).append("\n");
-        b.append(colorusetxt).append("=").append(coloruse).append("\n");
-        b.append(bgprovtxt).append("=").append(bgprov).append("\n");
-        b.append(bgnametxt).append("=").append(bgname).append("\n");
-        b.append(bgusetxt).append("=").append(bguse).append("\n");
-        b.append(scaletxt).append("=").append(scaletype).append("\n");
+        b.append(colortxt).append("=").append(this.color).append("\n");
+        b.append(colorusetxt).append("=").append(this.coloruse).append("\n");
+        b.append(bgprovtxt).append("=").append(this.bgprov).append("\n");
+        b.append(bgnametxt).append("=").append(this.bgname).append("\n");
+        b.append(bgusetxt).append("=").append(this.bguse).append("\n");
+        b.append(scaletxt).append("=").append(this.scaletype).append("\n");
+        b.append(colorentxt).append("=").append(this.coloren).append("\n");
         // barf it into string
         String oof = b.toString();
         // open the file and then write to it
@@ -168,5 +177,11 @@ public class fopConfig {
     }
     public void setScaletype(int scaletype) {
         this.scaletype = scaletype;
+    }
+    public int getColoren() {
+        return this.coloren;
+    }
+    public void setColoren(int coloren) {
+        this.coloren = coloren;
     }
 }

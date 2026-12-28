@@ -170,7 +170,53 @@
                     </TableRow>
                     <TableRow
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent" android:backgroundTint="@android:color/white"/>
+                            android:layout_height="match_parent">
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                                android:text="@string/fox_customtextcolor"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" android:id="@+id/custTextColor"
+                                android:textSize="@dimen/foxOptionTextSize" android:textColor="@android:color/black"/>
+                    </TableRow>
+                    <TableRow
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent">
+                        <TableLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent">
+
+                            <TableRow android:layout_width="match_parent" android:layout_height="match_parent">
+                                <TextView
+                                        android:text="@string/fox_textsetting"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="match_parent" android:id="@+id/textView7"
+                                        android:textColor="@android:color/black"
+                                        android:textSize="@dimen/foxOptionTextSize"/>
+                                <Spinner
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent" android:id="@+id/textColors"
+                                        android:backgroundTint="@android:color/white"
+                                        android:backgroundTintMode="src_in"
+                                        android:spinnerMode="dialog"/>
+                            </TableRow>
+                        </TableLayout>
+                    </TableRow>
+                    <TableRow
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" android:backgroundTint="@android:color/white">
+                        <TableRow
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent">
+                            <TextView
+                                    android:text="@string/fox_blue"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content" android:id="@+id/textView6"
+                                    android:textSize="@dimen/foxOptionTextSize"
+                                    android:textColor="@android:color/black"/>
+                            <SeekBar
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent" android:id="@+id/blueSlide"/>
+                        </TableRow>
+                    </TableRow>
                     <TableRow
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"/>

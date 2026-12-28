@@ -11,6 +11,7 @@ import android.os.Bundle;
 import android.provider.MediaStore;
 import android.view.View;
 import android.widget.ArrayAdapter;
+import android.widget.SeekBar;
 import android.widget.Spinner;
 import android.widget.Toast;
 import androidx.core.content.ContextCompat;
@@ -32,8 +33,11 @@ public class FopOptionsActivity extends ModalActivity {
     private MaterialButton saveSettings;
     private MaterialButton importWallTv;
     private MaterialSwitch defaultWall;
+    private MaterialSwitch customTextColor;
     private Spinner wallpaperList;
     private Spinner scaleList;
+    private Spinner textColorList;
+    private SeekBar blueBar;
 
     // variables to hold access to anything else we might need
     private ArrayAdapter<String> walls;
@@ -55,11 +59,15 @@ public class FopOptionsActivity extends ModalActivity {
         this.wallpaperList = findViewById(R.id.wallpaperList);
         this.scaleList = findViewById(R.id.scaleType);
         this.importWallTv = findViewById(R.id.startTvPicker);
+        this.blueBar = findViewById(R.id.blueSlide);
+        this.customTextColor = findViewById(R.id.custTextColor);
+        this.textColorList = findViewById(R.id.textColors);
 
         fopConfig cfg = fopUtils.fconfig;
         // set controls to the options they are currently saved as
         this.enableWall.setChecked(cfg.getBguse() == 1);
         this.defaultWall.setChecked(cfg.getBgprov() == 0);
+        this.customTextColor.setChecked(cfg.getColoren() == 1);
         // setup the spinners
         String[] wallpapers = BackgroundUtils.getListOfWallpapers(this.getBaseContext());
         this.walls = new ArrayAdapter<>(this, R.layout.spinner_list, wallpapers);
@@ -73,6 +81,12 @@ public class FopOptionsActivity extends ModalActivity {
         scales.setDropDownViewResource(R.layout.spinner_list);
         this.scaleList.setAdapter(scales);
         this.scaleList.setSelection(cfg.getScaletype());
+        String[] colors = textColorHandler.getTextColors();
+        ArrayAdapter<String> coladapter = new ArrayAdapter<>(this, R.layout.spinner_list, colors);
+        coladapter.setDropDownViewResource(R.layout.spinner_list);
+        this.textColorList.setAdapter(coladapter);
+        this.textColorList.setSelection(cfg.getColoruse() - 1);
+
 
         // register on click handlers
         this.importWall.setOnClickListener(new View.OnClickListener() {
@@ -96,19 +110,15 @@ public class FopOptionsActivity extends ModalActivity {
             @Override
             public void onClick(View v) {
                 // update all values in the configuration file
-                int enableBg;
-                if (enableWall.isChecked()){
-                    enableBg = 1;
-                } else {
-                    enableBg = 0;
-                }
-                fopUtils.fconfig.setBguse(enableBg);
+                fopUtils.fconfig.setBguse(enableWall.isChecked() ? 1 : 0);
                 fopUtils.fconfig.setBgprov(defaultWall.isChecked() ? 0 : 1);
                 fopUtils.fconfig.setScaletype(scaleList.getSelectedItemPosition());
+                fopUtils.fconfig.setColoren(customTextColor.isChecked() ? 1 : 0);
                 // HOTFIX: starting with an empty list of wallpapers, importing one, then saving will fail until
                 // saved again. this addresses that by making sure the String[] is not stale
                 String[] giantaugh = BackgroundUtils.getListOfWallpapers(getApplicationContext());
                 fopUtils.fconfig.setBgname(giantaugh[wallpaperList.getSelectedItemPosition()]);
+                fopUtils.fconfig.setColoruse(textColorList.getSelectedItemPosition() + 1);
                 // TODO: implement and save the rest of the options
                 fopUtils.fconfig.save(getBaseContext());
                 Intent update = new Intent(getApplicationContext(), MainActivity.class);

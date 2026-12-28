@@ -66,4 +66,7 @@
     <string name="fox_scaletype">Scaling Type: </string>
     <string name="fox_pickphoto">Please Select a photo</string>
     <string name="fox_tvpickphoto">Choose Custom Wallpaper (TV Interface)</string>
+    <string name="fox_blue">Blue:</string>
+    <string name="fox_customtextcolor">Enable Custom Text Colors</string>
+    <string name="fox_textsetting">Pick Text Color:</string>
 </resources>

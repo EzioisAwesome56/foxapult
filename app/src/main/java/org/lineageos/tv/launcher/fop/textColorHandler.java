@@ -57,6 +57,7 @@ public class textColorHandler {
      * @return the configured color for this object
      */
     private static int getColor(){
+        if (fopUtils.fconfig.getColoren() == 0) return -1;
         int munch;
         switch (fopUtils.fconfig.getColoruse()){
             case 2 -> munch = test_color;
@@ -101,5 +102,14 @@ public class textColorHandler {
         Handler h = new Handler(ctx.getMainLooper());
         // run that shit
         h.post(r);
+    }
+
+    public static String[] getTextColors(){
+        return new String[]{
+                "Custom",
+                "Annoying Pink",
+                "White",
+                "Black"
+        };
     }
 }
