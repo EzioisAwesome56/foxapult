@@ -260,7 +260,7 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
 
     // this function might suck ass cuz i have to write a little bit of kotlin. oh well
     // if it works it does not matter in the slightest
-    override fun onNewIntent(intent: Intent?) {
+    override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
         this.doShit(intent)
